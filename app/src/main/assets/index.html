@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>আমার বিড়ালছানা</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+html,body{margin:0;height:100%;overflow:hidden;background:#fff3ea;font-family:sans-serif}
+.screen{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px;background:linear-gradient(#ffe3ec,#fff3ea);z-index:5}
+.screen.on{display:flex}
+input{width:100%;max-width:320px;padding:12px;margin:6px 0;border:2px solid #f4b6c8;border-radius:14px;font-size:16px;user-select:text}
+button{padding:12px 22px;border:0;border-radius:16px;background:#ff8fb1;color:#fff;font-size:17px;margin:6px}
+.g{display:flex;gap:10px}.g button.sel{outline:4px solid #6aa8ff}
+.msg{color:#d33;font-size:14px;min-height:18px;text-align:center}
+#gift{font-size:110px;animation:shk 1s infinite}
+@keyframes shk{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+#view{position:absolute;inset:0;overflow:hidden;perspective:900px;touch-action:none;background:#000}
+#room{position:absolute;top:0;left:0;height:100%;transform-origin:center}
+#room img.bg{height:100%;display:block}
+#room.boy img.bg{filter:hue-rotate(185deg) saturate(.85)}
+#tint{position:absolute;inset:0;pointer-events:none}
+#win{position:absolute;left:37.5%;top:16%;width:25%;height:29%;overflow:hidden;border-radius:6px;pointer-events:none}
+#win.night{background:rgba(10,20,60,.88)}
+#sun{position:absolute;right:12%;top:10%;width:26%;aspect-ratio:1;border-radius:50%;background:#ffe066;box-shadow:0 0 30px 12px rgba(255,220,100,.7)}
+.cl{position:absolute;left:-40%;width:40%;height:14%;background:rgba(255,255,255,.85);border-radius:20px;animation:mv var(--d) linear infinite}
+@keyframes mv{to{left:110%}}
+#moon{display:none;position:absolute;right:15%;top:12%;width:22%;aspect-ratio:1;border-radius:50%;box-shadow:inset -9px -2px 0 0 #fff6c8}
+#stars{display:none;position:absolute;inset:0;background-image:radial-gradient(#fff 1px,transparent 1.5px);background-size:22px 26px;animation:tw 3s infinite alternate}
+@keyframes tw{from{opacity:.4}to{opacity:1}}
+.night #sun,.night .cl{display:none}.night #moon,.night #stars{display:block}
+#catw{position:absolute;left:50%;top:52%;height:36%;transform:translateX(-50%);transform-origin:50% 90%}
+#catimg{height:100%;display:block;animation:br 4s ease-in-out infinite;filter:url(#fur);transform-origin:50% 100%}
+@keyframes br{0%,100%{transform:scale(1,1) skewX(0)}50%{transform:scale(1.015,1.025) skewX(1.2deg)}}
+#fb{display:none;height:100%;aspect-ratio:1;font-size:90px;align-items:center;justify-content:center}
+#catw.dz #catimg,#catw.dz #fb{animation:wb .5s linear infinite}
+@keyframes wb{0%{transform:rotate(-12deg)}50%{transform:rotate(12deg)}100%{transform:rotate(-12deg)}}
+#bub{position:absolute;left:50%;top:-6%;transform:translateX(-50%);background:#fff;border-radius:16px;padding:6px 12px;font-size:16px;white-space:nowrap;display:none;box-shadow:0 2px 6px #0003}
+.ht{position:absolute;font-size:22px;animation:up 1.4s forwards;pointer-events:none}
+@keyframes up{to{transform:translateY(-70px);opacity:0}}
+#bar{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:6px;padding:0 12px;z-index:3}
+#bar input{margin:0;flex:1;max-width:none}
+#bar button{margin:0}
+#tag{position:absolute;top:10px;left:50%;transform:translateX(-50%);background:#fffc;padding:4px 14px;border-radius:14px;z-index:3;font-size:15px}
+</style></head><body>
+
+<svg width="0" height="0" style="position:absolute"><filter id="fur"><feTurbulence id="ft" type="fractalNoise" baseFrequency="0.02" numOctaves="1" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3"/></filter></svg>
+
+<div id="signup" class="screen">
+ <h2>🐱 নতুন বিড়ালছানা</h2>
+ <input id="un" placeholder="আপনার নাম">
+ <input id="pw" type="password" placeholder="শক্ত পাসওয়ার্ড">
+ <input id="pn" placeholder="বিড়ালের নাম">
+ <div class="g"><button id="gb" data-g="boy">ছেলে</button><button id="gg" data-g="girl">মেয়ে</button></div>
+ <div class="msg" id="m1"></div>
+ <button id="sbtn">শুরু করি</button>
+</div>
+
+<div id="login" class="screen">
+ <h2>স্বাগতম 🐱</h2>
+ <input id="lp" type="password" placeholder="পাসওয়ার্ড">
+ <div class="msg" id="m2"></div>
+ <button id="lbtn">ঢুকি</button>
+</div>
+
+<div id="giftS" class="screen"><div id="gift">🎁</div><p>বাক্সটি ছুঁয়ে খোলো</p></div>
+
+<div id="game" class="screen" style="padding:0;display:none">
+ <div id="view">
+  <div id="room">
+   <img class="bg" id="bg" src="img/room.png">
+   <div id="win"><div id="sun"></div><div class="cl" style="top:20%;--d:40s"></div><div class="cl" style="top:48%;--d:65s;transform:scale(.7)"></div><div id="moon"></div><div id="stars"></div></div>
+   <div id="catw"><div id="bub"></div><img id="catimg"><div id="fb"></div></div>
+  </div>
+  <div id="tint"></div>
+ </div>
+ <div id="tag"></div>
+ <div id="bar"><input id="say" placeholder="কিছু বলো..."><button id="sb">বলো</button></div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const H=s=>{let x=5381;for(const c of s)x=((x*33)^c.charCodeAt(0))>>>0;return x};
+let S=JSON.parse(localStorage.getItem('catgame')||'null');
+let G='',mood='normal',mt=null,ac=null;
+const EMO={normal:'😺',happy:'😸',cry:'😿',hic:'🥺',dizzy:'😵',sleepy:'😴',hello:'👋'};
+function show(id){document.querySelectorAll('.screen').forEach(e=>{e.classList.remove('on');e.style.display=''});const e=$(id);e.classList.add('on');if(id==='game')e.style.display='block'}
+
+document.querySelectorAll('.g button').forEach(b=>b.onclick=()=>{G=b.dataset.g;document.querySelectorAll('.g button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel')});
+$('sbtn').onclick=()=>{
+ const n=$('un').value.trim(),p=$('pw').value,pet=$('pn').value.trim();
+ if(!n||!pet)return $('m1').textContent='নাম লিখুন';
+ if(!G)return $('m1').textContent='ছেলে না মেয়ে বেছে নিন';
+ if(!/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^\w\s]).{8,}$/.test(p))return $('m1').textContent='পাসওয়ার্ডে ৮+ অক্ষর, বড় হাতের, ছোট হাতের, সংখ্যা ও চিহ্ন লাগবে';
+ S={n:n,p:H(p),g:G,pet:pet};localStorage.setItem('catgame',JSON.stringify(S));show('giftS')};
+$('lbtn').onclick=()=>{if(H($('lp').value)===S.p)startGame();else $('m2').textContent='পাসওয়ার্ড ভুল'};
+$('gift').onclick=()=>{$('gift').textContent='✨';setTimeout(startGame,600)};
+
+function meow(){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain(),b=S.g==='girl'?700:520;o.type='triangle';o.frequency.setValueAtTime(b,t);o.frequency.linearRampToValueAtTime(b*1.5,t+.15);o.frequency.linearRampToValueAtTime(b*.8,t+.4);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.25,t+.05);g.gain.linearRampToValueAtTime(0,t+.45);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+.5)}catch(e){}}
+function say(t,ms=2200){const b=$('bub');b.textContent=t;b.style.display='block';clearTimeout(say.t);say.t=setTimeout(()=>b.style.display='none',ms)}
+function setMood(m,ms){mood=m;const i=$('catimg');i.style.display='';$('fb').style.display='none';i.src='img/'+S.g+'_'+m+'.png';clearTimeout(mt);if(ms)mt=setTimeout(()=>setMood('normal'),ms)}
+$('catimg').onerror=function(){this.style.display='none';$('fb').style.display='flex';$('fb').textContent=EMO[mood]};
+function heart(){const h=document.createElement('span');h.className='ht';h.textContent='❤';h.style.left=(30+Math.random()*40)+'%';h.style.top='20%';$('catw').appendChild(h);setTimeout(()=>h.remove(),1500)}
+
+let taps=[];
+function pet(){const n=Date.now();taps=taps.filter(t=>n-t<4000);taps.push(n);
+ if(taps.length>=6){taps=[];setMood('cry',2500);say('হু হু...',2400);setTimeout(()=>{setMood('hic',1500);say('হিক!',1400)},2500)}
+ else{setMood('happy',1800);heart();if(taps.length%3===0)meow()}}
+
+let rw=0,base=0,max=0,off=0,drag=null,moved=false;
+function ap(){$('room').style.transform='translateX('+(base+off)+'px) rotateY('+(max?-off/max*5:0)+'deg)'}
+function layout(){rw=$('room').offsetWidth;base=-(rw-innerWidth)/2;max=Math.max(0,(rw-innerWidth)/2);ap()}
+function back(){if(drag)return;if(Math.abs(off)<1){off=0;ap();return}off*=.9;ap();requestAnimationFrame(back)}
+const v=$('view');
+v.addEventListener('pointerdown',e=>{drag={x:e.clientX,o:off,t:e.target};moved=false});
+v.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x;if(Math.abs(dx)>8)moved=true;if(moved){off=Math.max(-max,Math.min(max,drag.o+dx));ap()}});
+v.addEventListener('pointerup',e=>{if(drag&&!moved&&$('catw').contains(drag.t))pet();drag=null;back()});
+v.addEventListener('pointercancel',()=>{drag=null;back()});
+$('bg').onload=layout;addEventListener('resize',layout);
+
+let shakes=[],lastM=0,tilt=0,cur=0;
+addEventListener('devicemotion',e=>{const a=e.accelerationIncludingGravity;if(!a)return;
+ const m=Math.hypot(a.x||0,a.y||0,a.z||0),n=Date.now();
+ if(Math.abs(m-lastM)>12)shakes.push(n);lastM=m;shakes=shakes.filter(t=>n-t<3000);
+ if(shakes.length>=4&&mood!=='dizzy'){shakes=[];setMood('dizzy',3500);$('catw').classList.add('dz');say('😵‍💫 ঘুরছে...',3000);setTimeout(()=>$('catw').classList.remove('dz'),3500)}
+ tilt=Math.max(-18,Math.min(18,-(a.x||0)*2.2))});
+(function loop(){cur+=(tilt-cur)*.1;$('catw').style.transform='translateX(-50%) rotate('+cur+'deg)';requestAnimationFrame(loop)})();
+
+setInterval(()=>{if(!S)return;$('ft').setAttribute('baseFrequency',(0.02+0.006*Math.sin(Date.now()/1500)).toFixed(4))},120);
+
+function env(){const h=new Date().getHours(),night=h>=19||h<6;$('win').className=night?'night':'';
+ $('tint').style.background=night?'rgba(20,30,80,.35)':(h>=17?'rgba(255,150,80,.18)':'transparent')}
+function auto(){setTimeout(()=>{if(mood==='normal'){meow();say('ম্যাও ম্যাও',2000);if(Math.random()<.3)setMood('sleepy',3500)}auto()},15000+Math.random()*15000)}
+
+function talk(){const t=$('say').value.trim().toLowerCase();$('say').value='';if(!t)return;
+ if(t===S.pet.toLowerCase()){meow();setTimeout(meow,500);say('ম্যাও ম্যাও',2200);setMood('happy',2200)}
+ else if(/^(hello|hi|hey|হ্যালো|হ্যাল্লো|হাই)/.test(t)){say('হাই! 😊',2200);setMood('hello',2200);meow()}
+ else{say('ম্যাও?',1800);setMood('normal')}}
+$('sb').onclick=talk;$('say').addEventListener('keydown',e=>{if(e.key==='Enter')talk()});
+
+function startGame(){show('game');$('room').className=S.g;$('tag').textContent=S.pet;setMood('normal');layout();env();setInterval(env,60000);auto();say('হাই! আমি '+S.pet,2500)}
+show(S?'login':'signup');
+</script></body></html>
